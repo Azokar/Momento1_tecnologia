@@ -10,7 +10,9 @@ def mostrar_menu():
     print("\n===== INVENTARIO DE EQUIPOS DE COMPUTO =====")
     print("1. Agregar equipo")
     print("2. Ver inventario")
-    print("3. Salir")
+    print("3. Buscar equipo")
+    print("4. Eliminar equipo")
+    print("5. Salir")
 
 
 def agregar_equipo():
@@ -40,9 +42,30 @@ def ver_inventario():
               f"Cantidad: {equipo['cantidad']} | Estado: {equipo['estado']}")
 
 
+def buscar_equipo():
+    nombre_buscado = input("Nombre del equipo a buscar: ")
+    encontrados = [e for e in inventario if e["nombre"].lower() == nombre_buscado.lower()]
+
+    if encontrados:
+        for equipo in encontrados:
+            print(f"Encontrado -> {equipo}")
+    else:
+        print("No se encontro ningun equipo con ese nombre.")
+
+
+def eliminar_equipo():
+    nombre_eliminar = input("Nombre del equipo a eliminar: ")
+    for equipo in inventario:
+        if equipo["nombre"].lower() == nombre_eliminar.lower():
+            inventario.remove(equipo)
+            print(f"Equipo '{nombre_eliminar}' eliminado.")
+            return
+    print("No se encontro el equipo indicado.")
+
+
 def main():
     opcion = ""
-    while opcion != "3":
+    while opcion != "5":
         mostrar_menu()
         opcion = input("Seleccione una opcion: ")
 
@@ -51,6 +74,10 @@ def main():
         elif opcion == "2":
             ver_inventario()
         elif opcion == "3":
+            buscar_equipo()
+        elif opcion == "4":
+            eliminar_equipo()
+        elif opcion == "5":
             print("Saliendo del sistema. Hasta luego!")
         else:
             print("Opcion no valida. Intente nuevamente.")
